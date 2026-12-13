@@ -30,6 +30,8 @@ EASyWEB adalah simulator Trilithic EASyPLUS untuk yang tidak memiliki unit asli.
 - **Pre-roll screen (dari eas.tools)** — layar judul + pesan kustom (0–60 detik) sebelum halaman alert, tone, dan crawl mulai.
 - **Text outline kustom (dari eas.tools)** — warna, ketebalan (0–10 px), dan gaya join (round/bevel/miter) untuk teks CGEN.
 - **Screen presets (dari eas.tools + scene EASBuilder)** — preset gaya bawaan (EASyPLUS B/W, Grey/Black, Grey/White, **DASDEC Blue/White**, **EASyCAP White/Black**) plus 5 preset pengguna dengan ekspor/impor `.json`.
+- **Premade crawl screen (dari eas.tools + scene EASBuilder)** — 12 layar perangkat bergaya *stylized* (EASyPLUS gray, DASDEC-style blue/black/rack, EASyCAP-style light, cable & satellite emergency band, EAS-1CG amber phosphor, PSC-902 green phosphor, home-computer override, studio dark) — semuanya digambar prosedural di browser sebagai karya orisinal, tanpa aset vendor.
+- **Pilihan font CGEN** — STV5730A (EASyPLUS, bawaan), Vera Sans Bold (broadcast), Cabin (humanist, OFL), Matrix5x8 (LCD pixel), plus font sistem (monospace/sans/serif).
 - **SAME decoder** — dekode dari mikrofon, stream URL, atau file audio/video yang diimpor; log peringatan lengkap.
 - **CGEN (character generator)** — seperti EASyPLUS asli: semua posisi scroll, pilihan warna (termasuk tema DASDEC & EASyCAP dari scene Unity), motion blur, luma smear, dan interlacing/deinterlacing.
 - **Text-to-speech** — buat pesan suara dari teks (menggunakan layanan toolkit EAS Tools; teks dan pilihan voice dikirim ke pihak ketiga tersebut), atau impor/rekam audio sendiri.
@@ -45,7 +47,11 @@ EASyWEB adalah simulator Trilithic EASyPLUS untuk yang tidak memiliki unit asli.
 for t in tests/*.test.cjs; do node "$t"; done
 ```
 
-Test memvalidasi header builder, attention tone encoder (termasuk pilihan tipe & durasi attention tone), mode alert, custom text, product normalizer, phoneme converter, dan performa perekaman.
+Test memvalidasi header builder, attention tone encoder (termasuk pilihan tipe & durasi attention tone), mode alert, custom text, product normalizer, phoneme converter, dan performa perekaman. Test yang sama juga berjalan otomatis di GitHub Actions (`.github/workflows/test.yml`) pada setiap push dan pull request.
+
+### GitHub Pages
+
+Semuanya statis — tanpa build step. Setelah merge ke `main`: **Settings → Pages → Build and deployment → Deploy from a branch**, pilih branch `main`, folder `/ (root)`. `index.html` otomatis mengarahkan ke `main.html`, jadi situs aktif di `https://<user>.github.io/EAS-Builder/`. HTTPS aktif otomatis (dibutuhkan untuk akses mikrofon).
 
 ## Proyek Unity — EASBuilder
 
@@ -68,6 +74,16 @@ Proyek ini dilisensikan **GPL-3.0** — lihat [`unity/LICENSE`](unity/LICENSE).
 - **SAME Decoder**: dekode dari mikrofon/stream/file dengan opsi perekaman dan gaya teks alert ala ENDEC (DASDEC, SAGE, Trilithic EASyPLUS, dll.).
 
 Sebagian fitur eas.tools sudah diporting ke aplikasi web repo ini (guided header builder, pilihan attention tone & durasinya, pre-roll screen, text outline, screen presets, Product Normalizer, Phoneme Converter, TTS via layanan EAS Tools). Fitur eas.tools lain yang belum diporting dan masih sekadar referensi: *Audio Splicer*, *Screen Builder* ekspor GIF/video, unggah font sendiri, gaya teks alert ala ENDEC (Burk, SAGE, TFT, dst.), dan emulasi sample rate ENDEC. Situs eas.tools sendiri adalah layanan web pihak ketiga dan tidak disertakan kodenya di repo ini.
+
+## Lisensi & Hak Cipta
+
+Ringkasan lengkap ada di **[`LEGAL.md`](LEGAL.md)** — inventaris komponen, lisensi font (teks lisensi di [`LICENSES/`](LICENSES/)), kebijakan merek dagang, dan peringatan regulasi EAS. Poin utama:
+
+- [`unity/`](unity/) berlisensi **GPL-3.0** (mengikuti repo asalnya).
+- Font **Cabin** (SIL OFL 1.1) dan **Bitstream Vera** (lisensi Bitstream Vera) disertakan dengan teks lisensinya.
+- **Premade crawl screen** adalah karya orisinal hasil gambar prosedural — tidak ada grafis/logo vendor yang dibundel; nama perangkat disebut secara deskriptif saja.
+- Merek dagang (Trilithic/EASyPLUS/EASyCAP, DASDEC, SAGE, TFT, Gorman Redlich, DirecTV, Comcast/Xfinity, Atari, dll.) adalah milik pemiliknya masing-masing; disebut tanpa afiliasi atau endorsement.
+- Kode EASyWEB berasal dari repo easyweb yang tidak menyatakan lisensi formal — seluruh hak tetap pada penulis aslinya.
 
 ## Kredit
 

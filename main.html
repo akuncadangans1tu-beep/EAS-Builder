@@ -253,7 +253,7 @@ The fans for enjoying!</p>
 <div class="alert-fields">
 <div class="alert-field"><label for="pmSel">Screen</label><select id="pmSel"><option value="none">None (default CGEN screen)</option><option value="plus-gray">EASyPLUS-style gray screen</option><option value="dasdec-blue">DASDEC-style blue</option><option value="dasdec-black">DASDEC-style black</option><option value="dasdec-rack">DASDEC-style rack unit</option><option value="easycap-light">EASyCAP-style light</option><option value="cable-band">Cable TV emergency band</option><option value="sat-band">Satellite TV emergency band</option><option value="amber-1cg">EAS-1CG-style amber phosphor</option><option value="green-902">PSC-902-style green phosphor</option><option value="atari-override">Home computer override screen</option><option value="studio-dark">Studio dark with scanlines</option></select></div>
 <div class="row" style="gap:8px"><button class="bv" id="pmApply" type="button">Apply screen</button><button class="bs" id="pmClear" type="button">Clear</button></div>
-<div style="font-size:13px;color:#aaa">Original stylized screens inspired by classic broadcast devices (the eas.tools premade list and the EASBuilder scenes) — drawn as original artwork in the browser, not vendor graphics. Shows on the idle screen and in Crawl Only; Full Page draws the alert over the screen with a scrim. Works like an imported image.</div>
+<div style="font-size:13px;color:#aaa">Original stylized screens inspired by classic broadcast devices (the eas.tools premade list and the EASBuilder scenes) — drawn as original artwork in the browser, not vendor graphics. Shows on the idle screen and in Crawl Only; Full Page draws the alert over the screen with a scrim. Over a screen, all text (page and crawl) is drawn white with a dark outline so it never clashes with the artwork, and the crawl bar becomes a dark translucent band. Works like an imported image.</div>
 </div></details>
 <details class="alert-form"><summary>Text outline and font</summary>
 <div class="alert-fields">
@@ -270,15 +270,6 @@ The fans for enjoying!</p>
 <div class="alert-field"><label for="prMsg">Pre-roll message</label><textarea id="prMsg" rows="2" maxlength="120" placeholder="An emergency message will follow"></textarea></div>
 <div class="alert-field"><label for="prLen">Pre-roll length (seconds, 0–60)</label><input type="number" id="prLen" min="0" max="60" step="1" value="5" inputmode="numeric" style="flex:none;width:90px"></div>
 <div style="font-size:13px;color:#aaa">From eas.tools: shown on the full alert page before the alert page, tones and crawl start. Alert timing shifts by the pre-roll length.</div>
-</div></details>
-<details class="alert-form"><summary>Screen presets</summary>
-<div class="alert-fields">
-<div class="alert-field"><label for="prStyle">Built-in style preset</label><select id="prStyle"><option value="">Choose a style…</option><option value="plus-bw">Trilithic EASyPLUS (black / white)</option><option value="plus-gk">Trilithic EASyPLUS (grey / black)</option><option value="plus-go">Trilithic EASyPLUS (grey / white)</option><option value="dasdec">Monroe DASDEC (blue / white)</option><option value="easycap">Trilithic EASyCAP (white / black)</option></select><button class="bs" id="prStyleApply" type="button">Apply style</button></div>
-<div style="font-size:13px;color:#aaa">From eas.tools and the EASBuilder device scenes: sets the colors and related display options the way that system is known for. Settings the style does not cover keep their current values.</div>
-<div class="alert-field"><label for="prUser">User preset</label><select id="prUser"><option value="0">Preset #1</option><option value="1">Preset #2</option><option value="2">Preset #3</option><option value="3">Preset #4</option><option value="4">Preset #5</option></select></div>
-<div class="row" style="gap:8px"><button class="bs" id="prUserSave" type="button">Save preset</button><button class="bs" id="prUserLoad" type="button">Load preset</button></div>
-<div class="row" style="gap:8px"><button class="bs" id="prExport" type="button">Export presets (.json)</button><button class="bs" id="prImport" type="button">Import presets (.json)</button><input type="file" id="prImportFile" accept=".json,application/json" hidden=""></div>
-<div id="prStatus" role="status" style="font-size:13px;color:#aaa"></div>
 </div></details>
 <div class="row"><button class="bs" id="clearlogs">Clear alert logs</button></div>
 <button class="cg off" id="ffb" title="Alerts for the FIPS you select relay by themselves. Every other alert is held in the log until you press Forward."><span class="dot"></span><span id="ffbt">FIPS filter: off</span></button>
@@ -641,8 +632,9 @@ const setNote=s=>{s=String(s).toUpperCase();note=s;setTimeout(()=>{if(note===s)n
 let cmode="bw";const CM={bw:{bg:"rgb(8,8,8)",fg:"rgb(204,204,204)",ol:null},gk:{bg:"rgb(85,85,85)",fg:"rgb(8,8,8)",ol:null},go:{bg:"rgb(85,85,85)",fg:"rgb(226,226,226)",ol:"#000"},das:{bg:"rgb(10,22,48)",fg:"rgb(255,255,255)",ol:"#000"},cap:{bg:"rgb(235,235,235)",fg:"rgb(16,16,16)",ol:null}};const blankC=()=>cmode==="bw"?CM.bw.bg:cmode==="cap"?CM.cap.bg:"#000";
 let FONT="29px STV5730A, monospace";const FONTS={stv:"29px STV5730A, monospace",vera:"29px VeraSans, sans-serif",cabin:"29px Cabin, sans-serif",matrix:"29px Matrix5x8, monospace",mono:"29px monospace",sans:"29px sans-serif",serif:"29px serif"},SX=.79;
 let blurTau=75,lastBt=0,blurOn=false,bc=null,bcx=null,tc=null,tcx=null,bfresh=true,rec=null,recHide=false,rdest=null,muteOn=false,muteCrawl=true,pauseOn=true,blackOn=true,holdOn=false,vidRes=true,fz=null,blackUntil=null,lastPlay=null,align=false,crawlBg=true,bgImg=null,bgVid=null,cust=null,custBlank=0,cmBlank=0,alBlank=0,abortT=0;const CRAWL_SPEED=225*225/480/1000,CRAWL_DELAY=5000,START_DELAY=500,END_DELAY=500,PAGE_DELAY=3000,TONE_DELAY=4000,TONE_DELAY_CRAWL_MEDIA=1000,BLACK_HOLD=500; // page: 3 s after decode; tones: 4 s after the page; black screen 1 s before the video returns // crawl setting 240 (slower than the old 225); 5 s pause between crawl passes
-function tx(s,cx,y,left){g.save();g.font=FONT;g.textBaseline="middle";g.scale(SX,1);const w=g.measureText(s).width,C=CM[cmode],px=left?cx/SX:cx/SX-w/2;
- const ow=xol&&xol.width||0,olc=ow?(xol.color||"#000"):C.ol; // custom outline (eas.tools): width > 0 strokes real outlined text; 0 keeps the built-in offset outline
+function tx(s,cx,y,left){g.save();g.font=FONT;g.textBaseline="middle";g.scale(SX,1);const w=g.measureText(s).width,px=left?cx/SX:cx/SX-w/2;
+ const prem=!!bgPremade,C=prem?{bg:CM[cmode].bg,fg:"#f2f2f2",ol:"#000"}:CM[cmode]; // over a premade screen the text is always white with a dark outline so it stays readable on any artwork
+ const ow=prem?0:(xol&&xol.width||0),olc=prem?"#000":(ow?(xol.color||"#000"):C.ol); // custom outline (eas.tools): width > 0 strokes real outlined text; 0 keeps the built-in offset outline
  const one=dx=>{if(olc){if(ow){g.strokeStyle=olc;g.lineWidth=ow;g.lineJoin=(xol&&xol.join)||"round";g.strokeText(s,px+dx,y)}else{g.fillStyle=olc;const d=2/SX;g.fillText(s,px+dx,y-2);g.fillText(s,px+dx,y+2);g.fillText(s,px+dx-d,y);g.fillText(s,px+dx+d,y)}}g.fillStyle=C.fg;g.fillText(s,px+dx,y)};
  one(0);g.restore();return w*SX}
 let RW=1440,RH=1080,normalRH=1080,widescreenMode=false,stretchMedia=false;
@@ -893,7 +885,7 @@ function frame(now){g.setTransform(1,0,0,1,0,0);g.fillStyle="#000";g.fillRect(0,
     if(k0<=3){L.org=Math.max(L.org,L.sc+2);L.is=L.org+Math.max(2,Wo);L.ev=L.is+Math.max(2,Wi)} // positions 1-5: the page text sits below the crawl
     else if(k0<=7){L.org=Math.max(2,Wt+1);L.sc=Math.min(11,Math.max(k0,L.org+Wo+1));L.is=Math.min(L.sc+2,Math.max(L.sc+1,12-Wi));L.ev=L.is+Wi} // positions 6-9: originator above the crawl, "issued" text below it, kept on screen
     else{L.org=Math.max(L.org,Wt+2);L.is=L.org+Math.max(2,Wo);L.sc=Math.min(11,Math.max(k0,L.is+Wi));L.ev=L.is+Wi}} // positions 10-11: text stays at the top, crawl at the bottom
-   if(full&&cur.prEnd&&now<cur.prEnd){g.fillStyle=CM[cmode].bg;g.fillRect(0,0,640,480);ctrW(String(xpr&&xpr.title||"PLEASE STAND BY"),R(3));ctrW(String(xpr&&xpr.msg||""),R(5))}else if(full){if(bgPremade){g.fillStyle="rgba(8,8,8,0.55)";g.fillRect(0,0,640,480)}else{g.fillStyle=CM[cmode].bg;g.fillRect(0,0,640,480)}const ti=m.laa?(CU&&CU.title||"LOCAL ACCESS ALERT"):m.evt==="EAN"?(m.eanTest?"NATIONAL EAS TEST":esOn()?"ALERTA NACIONAL":"NATIONAL ALERT"):esOn()?"ALERTA DE EMERGENCIA":"EMERGENCY ALERT SYSTEM";if(CU){ctrW(ti,R(0));ctrW(orgN(m),R(L.org));ctrW(issTxt(m),R(L.is));ctrW(evN(m),R(L.ev))}else{const titleRow=spos>=10?1:0,page=fitAlertPage(L,titleRow,orgN(m),issTxt(m),evN(m));ctr(ti,R(titleRow));page.groups.filter(q=>q.key!=="sc").forEach(q=>q.lines.forEach((line,i)=>ctr(line,R(L[q.key]+i))))}}else if(crawlBg&&(vd?vd===bgVid:bgImg)){g.fillStyle=CM[cmode].bg;g.fillRect(71,R(L.sc)-18,504,36)}
+   if(full&&cur.prEnd&&now<cur.prEnd){g.fillStyle=CM[cmode].bg;g.fillRect(0,0,640,480);ctrW(String(xpr&&xpr.title||"PLEASE STAND BY"),R(3));ctrW(String(xpr&&xpr.msg||""),R(5))}else if(full){if(bgPremade){g.fillStyle="rgba(8,8,8,0.55)";g.fillRect(0,0,640,480)}else{g.fillStyle=CM[cmode].bg;g.fillRect(0,0,640,480)}const ti=m.laa?(CU&&CU.title||"LOCAL ACCESS ALERT"):m.evt==="EAN"?(m.eanTest?"NATIONAL EAS TEST":esOn()?"ALERTA NACIONAL":"NATIONAL ALERT"):esOn()?"ALERTA DE EMERGENCIA":"EMERGENCY ALERT SYSTEM";if(CU){ctrW(ti,R(0));ctrW(orgN(m),R(L.org));ctrW(issTxt(m),R(L.is));ctrW(evN(m),R(L.ev))}else{const titleRow=spos>=10?1:0,page=fitAlertPage(L,titleRow,orgN(m),issTxt(m),evN(m));ctr(ti,R(titleRow));page.groups.filter(q=>q.key!=="sc").forEach(q=>q.lines.forEach((line,i)=>ctr(line,R(L[q.key]+i))))}}else if(crawlBg&&(vd?vd===bgVid:bgImg)){g.fillStyle=bgPremade?"rgba(8,8,8,0.65)":CM[cmode].bg;g.fillRect(71,R(L.sc)-18,504,36)}
    
    const s=cur.a.crawl||cur.a.text;g.font=FONT;const w=g.measureText(s).width*SX,P=504+w;
    if(cur.pos==null){cur.pos=0;cur.wait=null}
@@ -1690,7 +1682,7 @@ addEventListener("pagehide",saveSet);addEventListener("beforeunload",saveSet);do
 $("#rsb").onclick=()=>{restoring=true;try{localStorage.removeItem(SKEY);localStorage.removeItem("easyweb-res");localStorage.removeItem(DSCKEY);localStorage.removeItem(UKEY)}catch(e){}location.reload()};
 // ===== Extras ported from eas.tools and the EASBuilder device scenes: pre-roll, outline, presets, product normalizer, phoneme converter =====
 const XKEY="easyweb-xtras-v1";
-let xpr={on:false,title:"",msg:"",len:5},xol={color:"#000000",width:0,join:"round"},xPresets=[null,null,null,null,null];
+let xpr={on:false,title:"",msg:"",len:5},xol={color:"#000000",width:0,join:"round"};
 function prMs(){return xpr.on&&xpr.len>0&&mode==="full"?Math.min(60,Math.max(0,+xpr.len||0))*1000:0}
 // VTEC/AWIPS product normalizer (from eas.tools): strips transport junk, reads P-VTEC segments, normalizes times/interstates/phones.
 // Options: repeat (append a Repeating line), tz (expand zone abbreviations), bmh (TTS-ready Broadcast Message Handler formatting).
@@ -1804,35 +1796,15 @@ function setPremade(key){const sel=$("#pmSel");if(sel&&sel.value!==key)sel.value
 function xSync(){xpr.on=$("#prOn").checked;xpr.title=$("#prTitle").value;xpr.msg=$("#prMsg").value;xpr.len=Math.max(0,Math.min(60,parseInt($("#prLen").value,10)||0));
  xol.color=$("#olColor").value||"#000000";xol.width=Math.max(0,Math.min(10,parseInt($("#olWidth").value,10)||0));xol.join=/^(round|bevel|miter)$/.test($("#olJoin").value)?$("#olJoin").value:"round";
  $("#olWidthVal").textContent=xol.width}
-function xSave(){try{localStorage.setItem(XKEY,JSON.stringify({v:1,pr:xpr,ol:xol,at:{type:$("#atType").value,time:$("#atTime").value},font:$("#fontSel").value,screen:bgPremade,presets:xPresets}))}catch(e){}}
+function xSave(){try{localStorage.setItem(XKEY,JSON.stringify({v:1,pr:xpr,ol:xol,at:{type:$("#atType").value,time:$("#atTime").value},font:$("#fontSel").value,screen:bgPremade}))}catch(e){}}
 function xLoad(){let d=null;try{d=JSON.parse(localStorage.getItem(XKEY)||"null")}catch(e){}if(d&&typeof d==="object"){
  if(d.pr&&typeof d.pr==="object")xpr={on:!!d.pr.on,title:String(d.pr.title||""),msg:String(d.pr.msg||""),len:Math.max(0,Math.min(60,+d.pr.len||0))};
  if(d.ol&&typeof d.ol==="object")xol={color:String(d.ol.color||"#000000"),width:Math.max(0,Math.min(10,+d.ol.width||0)),join:/^(round|bevel|miter)$/.test(d.ol.join)?d.ol.join:"round"};
- if(Array.isArray(d.presets))xPresets=[0,1,2,3,4].map(i=>d.presets[i]&&typeof d.presets[i]==="object"?d.presets[i]:null);
  setV("#prOn",xpr.on);setV("#prTitle",xpr.title);setV("#prMsg",xpr.msg);setV("#prLen",xpr.len);
  setV("#olColor",xol.color);setV("#olWidth",xol.width);setV("#olJoin",xol.join);
  if(d.at){setV("#atType",/^(ebs|nwr|nwrEbs|ebsNwr|none)$/.test(d.at.type)?d.at.type:"ebs");setV("#atTime",+d.at.time>=8&&+d.at.time<=25?+d.at.time:8)};
  if(d.font&&FONTS[d.font]){setV("#fontSel",d.font);FONT=FONTS[d.font]};
  if(typeof d.screen==="string"&&PREMADES.some(p=>p[0]===d.screen))setPremade(d.screen)}}
-function presetSnap(){return{cm:cmode,spn:$("#spn").value,at:{type:$("#atType").value,time:$("#atTime").value},ol:{color:xol.color,width:xol.width,join:xol.join},pr:{on:xpr.on,title:xpr.title,msg:xpr.msg,len:xpr.len},font:$("#fontSel").value,screen:bgPremade,fw,fx:fxOn,cb:crawlBg,eoe:eomEndOn}}
-function presetApply(p){if(!p||typeof p!=="object")return;
- if(p.cm&&CM[p.cm]){const r=document.querySelector('[name=cm][value="'+p.cm+'"]');if(r&&!r.checked)r.click()}
- if(p.spn!=null)setV("#spn",p.spn);
- if(p.at){setV("#atType",/^(ebs|nwr|nwrEbs|ebsNwr|none)$/.test(p.at.type)?p.at.type:"ebs");setV("#atTime",+p.at.time>=8&&+p.at.time<=25?+p.at.time:8)}
- if(p.ol){setV("#olColor",p.ol.color||"#000000");setV("#olWidth",Math.max(0,Math.min(10,+p.ol.width||0)));setV("#olJoin",/^(round|bevel|miter)$/.test(p.ol.join)?p.ol.join:"round")}
- if(p.pr){setV("#prOn",!!p.pr.on);setV("#prTitle",String(p.pr.title||""));setV("#prMsg",String(p.pr.msg||""));setV("#prLen",Math.max(0,Math.min(60,+p.pr.len||0)))}
- if(p.font&&FONTS[p.font]){setV("#fontSel",p.font);FONT=FONTS[p.font]}
- if(typeof p.screen==="string"&&PREMADES.some(q=>q[0]===p.screen))setPremade(p.screen);
- if(p.fw&&fw!==p.fw){const b=document.querySelector('[data-fw="'+p.fw+'"]');if(b)b.click()}
- if(typeof p.fx==="boolean"&&fxOn!==p.fx)$("#fx").click();
- if(typeof p.cb==="boolean"&&crawlBg!==p.cb)$("#cb").click();
- if(typeof p.eoe==="boolean"&&eomEndOn!==p.eoe)$("#eoe").click()}
-const STYLE_PRESETS={ // built-in styles (eas.tools style presets; DASDEC and EASyCAP from the EASBuilder scenes)
- "plus-bw":{cm:"bw",fw:"8",fx:true,cb:true,eoe:false,screen:"none",ol:{color:"#000000",width:0,join:"round"}},
- "plus-gk":{cm:"gk",fw:"8",fx:true,cb:true,eoe:false,screen:"none",ol:{color:"#000000",width:0,join:"round"}},
- "plus-go":{cm:"go",fw:"8",fx:true,cb:true,eoe:false,screen:"plus-gray",ol:{color:"#000000",width:0,join:"round"}},
- "dasdec":{cm:"das",fw:"8",fx:false,cb:true,eoe:false,screen:"dasdec-blue",ol:{color:"#000000",width:2,join:"round"}},
- "easycap":{cm:"cap",fw:"8",fx:false,cb:true,eoe:false,screen:"easycap-light",ol:{color:"#000000",width:0,join:"round"}}};
 ["#atType","#atTime","#olColor","#olWidth","#olJoin","#prOn","#prTitle","#prMsg","#prLen"].forEach(id=>{const e=$(id);if(e)e.oninput=e.onchange=()=>{xSync();xSave()}});
 $("#fontSel").onchange=()=>{FONT=FONTS[$("#fontSel").value]||FONTS.stv;xSave()};
 $("#pmApply").onclick=()=>{setPremade($("#pmSel").value);xSave()};
@@ -1841,12 +1813,6 @@ $("#npGo").onclick=()=>{$("#npOut").value=normProduct($("#npIn").value,{repeat:$
 $("#npClear").onclick=()=>{$("#npIn").value="";$("#npOut").value=""};
 $("#pcGo").onclick=()=>{$("#pcOut").value=phonemeConvert($("#pcIn").value,$("#pcMode").value,$("#pcFrom").value,$("#pcTo").value)};
 $("#pcClear").onclick=()=>{$("#pcIn").value="";$("#pcOut").value=""};
-$("#prStyleApply").onclick=()=>{const v=$("#prStyle").value;if(!STYLE_PRESETS[v]){$("#prStatus").textContent="Choose a style preset first.";return}presetApply(Object.assign(presetSnap(),STYLE_PRESETS[v]));xSync();xSave();$("#prStatus").textContent="Applied built-in style preset."};
-$("#prUserSave").onclick=()=>{const i=Math.max(0,Math.min(4,+$("#prUser").value||0));xPresets[i]=presetSnap();xSave();$("#prStatus").textContent="Saved current settings to Preset #"+(i+1)+"."};
-$("#prUserLoad").onclick=()=>{const i=Math.max(0,Math.min(4,+$("#prUser").value||0));if(!xPresets[i]){$("#prStatus").textContent="Preset #"+(i+1)+" is empty.";return}presetApply(xPresets[i]);xSync();xSave();$("#prStatus").textContent="Loaded Preset #"+(i+1)+"."};
-$("#prExport").onclick=()=>{const b=new Blob([JSON.stringify({easywebPresets:1,presets:xPresets},null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="EASyWEB-presets.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);$("#prStatus").textContent="Exported presets to EASyWEB-presets.json."};
-$("#prImport").onclick=()=>$("#prImportFile").click();
-$("#prImportFile").onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result),ps=Array.isArray(d)?d:(d&&Array.isArray(d.presets)?d.presets:null);if(!ps)throw 0;xPresets=[0,1,2,3,4].map(i=>ps[i]&&typeof ps[i]==="object"?ps[i]:null);xSave();$("#prStatus").textContent="Imported "+xPresets.filter(Boolean).length+" preset(s)."}catch(_){$("#prStatus").textContent="Not a valid preset file."}e.target.value=""};r.readAsText(f)};
 xLoad();xSync();
 const SPLASHES=["Now with DASDEC and EASyCAP screens!","853 + 960 = friendship","NNNN means goodbye","ZCZC all the way","Punch the sky — it's a test","Also try eas.tools!","Built with AI, tested by humans","1050 Hz is not just for weather","Same great tones, more presets","Mind the 26 character limit","Pre-roll screen, take one","Do not air this. Seriously."];
 {const spEl=document.getElementById("splash");if(spEl)spEl.textContent=SPLASHES[Math.floor(Math.random()*SPLASHES.length)]}

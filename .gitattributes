@@ -1,0 +1,12 @@
+* text=auto
+*.ttf binary
+*.otf binary
+*.png binary
+*.jpg binary
+*.mp3 binary
+*.wav binary
+*.ogg binary
+*.unity binary
+*.asset binary
+*.ttf -linguist-generated
+*.otf -linguist-generated

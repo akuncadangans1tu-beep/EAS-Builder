@@ -26,12 +26,18 @@ EASyWEB adalah simulator Trilithic EASyPLUS untuk yang tidak memiliki unit asli.
 
 - **SAME encoder** — kirim peringatan dari header SAME yang dimasukkan manual, termasuk tombol RWT manual, *Short RWT*, dan *Local Access Alert*.
 - **Guided SAME alert builder** — pilih originator & event, masukkan lokasi SAME 6 digit, durasi, waktu terbit (UTC), dan sender ID; *Build header* mengisi kotak header untuk ditinjau sebelum di-encode.
+- **Pilihan attention tone (dari eas.tools)** — EBS/dual 853+960 Hz, NWR 1050 Hz, kombinasi keduanya, atau tanpa tone; durasi 8–25 detik (langkah 0,5 detik). Berlaku untuk encoder dan RWT manual.
+- **Pre-roll screen (dari eas.tools)** — layar judul + pesan kustom (0–60 detik) sebelum halaman alert, tone, dan crawl mulai.
+- **Text outline kustom (dari eas.tools)** — warna, ketebalan (0–10 px), dan gaya join (round/bevel/miter) untuk teks CGEN.
+- **Screen presets (dari eas.tools + scene EASBuilder)** — preset gaya bawaan (EASyPLUS B/W, Grey/Black, Grey/White, **DASDEC Blue/White**, **EASyCAP White/Black**) plus 5 preset pengguna dengan ekspor/impor `.json`.
 - **SAME decoder** — dekode dari mikrofon, stream URL, atau file audio/video yang diimpor; log peringatan lengkap.
-- **CGEN (character generator)** — seperti EASyPLUS asli: semua posisi scroll, pilihan warna, motion blur, luma smear, dan interlacing/deinterlacing.
+- **CGEN (character generator)** — seperti EASyPLUS asli: semua posisi scroll, pilihan warna (termasuk tema DASDEC & EASyCAP dari scene Unity), motion blur, luma smear, dan interlacing/deinterlacing.
 - **Text-to-speech** — buat pesan suara dari teks (menggunakan layanan toolkit EAS Tools; teks dan pilihan voice dikirim ke pihak ketiga tersebut), atau impor/rekam audio sendiri.
+- **VTEC/AWIPS Product Normalizer (dari eas.tools)** — bersihkan produk VTEC/AWIPS teks (termasuk dari WarnGen) menjadi teks pengumuman: baca segmen P-VTEC, normalisasi jam ("1030 PM" → "10:30 PM"), opsi zona waktu, baris "Repeating...", dan format TTS-ready ala Broadcast Message Handler ("I-35" → "Interstate 35", nomor telepon dibaca per digit).
+- **Phoneme Converter (dari eas.tools)** — konversi kata ↔ fonem antar notasi **VTML, Balabolka, DECtalk, dan Speechify (SPR)**, termasuk mode cross-backend; pelafalan berbasis aturan + kamus kosakata EAS.
 - **Custom language & display text** — teks halaman/log/crawl sendiri per event code.
 - **CAP alerts**, filter FIPS, RWT otomatis, perekaman layar, screen sharing, dan webhook Discord.
-- Pilihan firmware 3.0 / 6.0 / 8.0 dan rasio aspek 4:3 / 16:9.
+- Pilihan firmware 3.0 / 6.0 / 8.0 dan rasio aspek 4:3 / 16:9. Splash text ala EASBuilder di menu utama.
 
 ### Test
 
@@ -39,7 +45,7 @@ EASyWEB adalah simulator Trilithic EASyPLUS untuk yang tidak memiliki unit asli.
 for t in tests/*.test.cjs; do node "$t"; done
 ```
 
-Test memvalidasi header builder, attention tone encoder, mode alert, custom text, dan performa perekaman.
+Test memvalidasi header builder, attention tone encoder (termasuk pilihan tipe & durasi attention tone), mode alert, custom text, product normalizer, phoneme converter, dan performa perekaman.
 
 ## Proyek Unity — EASBuilder
 
@@ -61,7 +67,7 @@ Proyek ini dilisensikan **GPL-3.0** — lihat [`unity/LICENSE`](unity/LICENSE).
 - **SAME Encoder**: mode *Build your own EAS Header* (originator, event type, durasi, lokasi FIPS dengan pencarian county/state, sender ID) atau *Generate from EAS Header / AWIPS-VTEC product*; pilihan attention tone (EBS/Dual Frequency, NWR 1050 Hz, Pelmorex, dsb.); ENDEC mode; TTS multi-voice; timing silence; dan ekspor audio multi-format.
 - **SAME Decoder**: dekode dari mikrofon/stream/file dengan opsi perekaman dan gaya teks alert ala ENDEC (DASDEC, SAGE, Trilithic EASyPLUS, dll.).
 
-Fitur-fitur tersebut tercermin di aplikasi web repo ini (guided header builder, pilihan attention tone, TTS via layanan EAS Tools). Situs eas.tools sendiri adalah layanan web pihak ketiga dan tidak disertakan kodenya di repo ini.
+Sebagian fitur eas.tools sudah diporting ke aplikasi web repo ini (guided header builder, pilihan attention tone & durasinya, pre-roll screen, text outline, screen presets, Product Normalizer, Phoneme Converter, TTS via layanan EAS Tools). Fitur eas.tools lain yang belum diporting dan masih sekadar referensi: *Audio Splicer*, *Screen Builder* ekspor GIF/video, unggah font sendiri, gaya teks alert ala ENDEC (Burk, SAGE, TFT, dst.), dan emulasi sample rate ENDEC. Situs eas.tools sendiri adalah layanan web pihak ketiga dan tidak disertakan kodenya di repo ini.
 
 ## Kredit
 

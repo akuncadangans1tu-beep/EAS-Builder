@@ -29,7 +29,7 @@ EASyWEB adalah simulator Trilithic EASyPLUS untuk yang tidak memiliki unit asli.
 - **Pilihan attention tone (dari eas.tools)** — EBS/dual 853+960 Hz, NWR 1050 Hz, kombinasi keduanya, atau tanpa tone; durasi 8–25 detik (langkah 0,5 detik). Berlaku untuk encoder dan RWT manual.
 - **Pre-roll screen (dari eas.tools)** — layar judul + pesan kustom (0–60 detik) sebelum halaman alert, tone, dan crawl mulai.
 - **Text outline kustom (dari eas.tools)** — warna, ketebalan (0–10 px), dan gaya join (round/bevel/miter) untuk teks CGEN.
-- **Premade crawl screen (dari eas.tools + scene EASBuilder)** — 12 layar perangkat bergaya *stylized* (EASyPLUS gray, DASDEC-style blue/black/rack, EASyCAP-style light, cable & satellite emergency band, EAS-1CG amber phosphor, PSC-902 green phosphor, home-computer override, studio dark) — semuanya digambar prosedural di browser sebagai karya orisinal, tanpa aset vendor. Di atas layar, teks (halaman & crawl) selalu putih dengan outline gelap agar selalu terbaca.
+- **Premade crawl screen (dari eas.tools)** — 12 layar perangkat **asli dari text crawl generator eas.tools** (proyek EAS-Tools, GPL-3.0), diambil langsung dari situs itu: Comcast/Xfinity "EMERGENCY ALERT", DirecTV, EASyPLUS, EASyPLUS Gray, DASDEC, DASDEC (black), DASDEC (blue), Gorman Redlich EAS-1CG, Atari 800XL Override Screen, Trilithic PSC-902 (Texscan-MSI), Trilithic EASyCAP, Trilithic EASyCAP (SDI). Di atas layar, teks (halaman & crawl) selalu putih dengan outline gelap agar selalu terbaca.
 - **Pilihan font CGEN** — STV5730A (EASyPLUS, bawaan), Vera Sans Bold (broadcast), Cabin (humanist, OFL), Matrix5x8 (LCD pixel), plus font sistem (monospace/sans/serif).
 - **SAME decoder** — dekode dari mikrofon, stream URL, atau file audio/video yang diimpor; log peringatan lengkap.
 - **CGEN (character generator)** — seperti EASyPLUS asli: semua posisi scroll, pilihan warna (termasuk tema DASDEC & EASyCAP dari scene Unity), motion blur, luma smear, dan interlacing/deinterlacing.
@@ -80,7 +80,7 @@ Ringkasan lengkap ada di **[`LEGAL.md`](LEGAL.md)** — inventaris komponen, lis
 
 - [`unity/`](unity/) berlisensi **GPL-3.0** (mengikuti repo asalnya).
 - Font **Cabin** (SIL OFL 1.1) dan **Bitstream Vera** (lisensi Bitstream Vera) disertakan dengan teks lisensinya.
-- **Premade crawl screen** adalah karya orisinal hasil gambar prosedural — tidak ada grafis/logo vendor yang dibundel; nama perangkat disebut secara deskriptif saja.
+- **Premade crawl screen** diambil langsung dari proyek open source [EAS-Tools](https://github.com/wagwan-piffting-blud/EAS-Tools) (GPL-3.0) — aset gambar asli + render kode layarnya; atribusi dan lisensi lengkap di [`LEGAL.md`](LEGAL.md).
 - Merek dagang (Trilithic/EASyPLUS/EASyCAP, DASDEC, SAGE, TFT, Gorman Redlich, DirecTV, Comcast/Xfinity, Atari, dll.) adalah milik pemiliknya masing-masing; disebut tanpa afiliasi atau endorsement.
 - Kode EASyWEB berasal dari repo easyweb yang tidak menyatakan lisensi formal — seluruh hak tetap pada penulis aslinya.
 

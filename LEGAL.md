@@ -9,7 +9,8 @@ Dokumen ini menjelaskan status hak cipta setiap komponen di repo ini, merek daga
 | `main.html`, `tests/`, `index.html` | [akuncadangans1tu-beep/easyweb](https://github.com/akuncadangans1tu-beep/easyweb) (EASyWEB) + penambahan di repo ini | Kode sumber tidak menyatakan lisensi formal di repo asalnya; seluruh hak tetap pada penulis aslinya. Digunakan dan dikembangkan atas arahan pemilik repo ini. |
 | `unity/` (proyek EAS Builder) | [VineSwingersGames/EASBuilder](https://github.com/VineSwingersGames/EASBuilder) | **GPL-3.0** — lihat [`unity/LICENSE`](unity/LICENSE). Salinan apa adanya; perubahan (pembersihan file temp) tidak mengubah lisensi. |
 | `LEGAL.md`, `LICENSES/`, kontribusi baru di repo ini | Repo ini | Mengikuti lisensi komponen yang dilayaninya; teks lisensi font sebagaimana aslinya. |
-| Referensi fitur [eas.tools](https://eas.tools/) | Situs web pihak ketiga | **Tidak ada kode yang disalin.** Hanya ide/daftar fitur yang dijadikan acuan implementasi. Layanan TTS remote (Wags' Puzzle Space / eas.tools) adalah layanan pihak ketiga; teks yang Anda kirim tunduk pada kebijakan layanan tersebut. |
+| Referensi fitur [eas.tools](https://eas.tools/) | Situs web pihak ketiga | Ide/daftar fitur dijadikan acuan implementasi (tanpa menyalin kodenya). Layanan TTS remote (Wags' Puzzle Space / eas.tools) adalah layanan pihak ketiga; teks yang Anda kirim tunduk pada kebijakan layanan tersebut. |
+| **Gambar premade crawl screen** (base64 di `main.html`) | Proyek [EAS-Tools](https://github.com/wagwan-piffting-blud/EAS-Tools) (situs [eas.tools](https://eas.tools/)) | **GPL-3.0** © para kontributor EAS-Tools. Diambil langsung dari proyek tersebut (aset gambar `assets/screens/` + render kode layar perangkatnya dengan font-nya; font tidak dibundel ulang). Lihat bagian "Premade crawl screen & grafis". |
 
 ## Font
 
@@ -23,7 +24,7 @@ Dokumen ini menjelaskan status hak cipta setiap komponen di repo ini, merek daga
 
 ## Premade crawl screen & grafis
 
-Seluruh *premade crawl screen* di aplikasi web digambar **secara prosedural di browser** (canvas) sebagai karya orisinal bergaya *stylized*. Inspirasinya adalah daftar latar belakang di eas.tools dan scene perangkat di EASBuilder, tetapi **tidak ada grafis, logo, atau aset vendor yang disalin atau dibundel**. Nama-nama seperti "DASDEC-style", "EASyCAP-style", "EAS-1CG-style", "PSC-902-style", "Cable TV emergency band", "Satellite TV emergency band", dan "Home computer override screen" digunakan secara deskriptif untuk menggambarkan gaya tampilan.
+*Premade crawl screen* di aplikasi web adalah **gambar layar yang diambil langsung dari proyek EAS-Tools** ([eas.tools](https://eas.tools/?tool=crawl) / [wagwan-piffting-blud/EAS-Tools](https://github.com/wagwan-piffting-blud/EAS-Tools), **GPL-3.0**): aset gambar aslinya (`assets/screens/`) dipakai apa adanya, dan layar perangkat lainnya (EASyPLUS, DASDEC varian, Gorman Redlich EAS-1CG, Atari 800XL, Trilithic PSC-902, EASyCAP) dirender dari **kode penggambar layar dan font milik proyek tersebut** — bukan gambar buatan AI, bukan gambar ulang prosedural. Gambar-gambar ini **tetap berlisensi GPL-3.0** mengikuti proyek asalnya; didistribusikan di sini sebagai bagian agregat dengan atribusi ini. Nama perangkat (DASDEC, EASyPLUS, EASyCAP, dll.) disebut secara deskriptif/nominatif.
 
 ## Merek dagang
 
@@ -40,4 +41,4 @@ Semua nada EAS/SAME yang dapat dihasilkan simulator ini adalah nada **valid** da
 
 ## Catatan AI
 
-Sebagian kode aplikasi web dibuat dengan bantuan AI generatif (lihat layar About di aplikasi). Ide, arah kreatif, aset, dan dokumentasi berasal dari manusia.
+Sebagian kode aplikasi web dibuat dengan bantuan AI generatif (lihat layar About di aplikasi). Ide, arah kreatif, aset, dan dokumentasi berasal dari manusia. **Gambar premade crawl screen tidak dibuat dengan AI** — semuanya diambil langsung dari proyek EAS-Tools (lihat bagian di atas).
